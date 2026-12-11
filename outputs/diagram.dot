@@ -1,0 +1,95 @@
+digraph tm {
+    graph [
+        fontname = Arial;
+        fontsize = 14;
+    ]
+    node [
+        fontname = Arial;
+        fontsize = 14;
+        rankdir = lr;
+    ]
+    edge [
+        shape = none;
+        arrowtail = onormal;
+        fontname = Arial;
+        fontsize = 12;
+    ]
+    labelloc = "t";
+    fontsize = 20;
+    nodesep = 1;
+
+    subgraph cluster_boundary_Applicationsegment_88f2d9c06f {
+        graph [
+            fontsize = 10;
+            fontcolor = black;
+            style = dashed;
+            color = firebrick2;
+            label = <<i>Application\nsegment</i>>;
+        ]
+
+        server_HelpDeskAPI_d2006ce1bb [
+            shape = circle;
+            color = black;
+            fontcolor = black;
+            label = "HelpDesk API";
+            margin = 0.02;
+        ]
+
+    }
+
+    subgraph cluster_boundary_Restricteddatasegment_579e9aae81 {
+        graph [
+            fontsize = 10;
+            fontcolor = black;
+            style = dashed;
+            color = firebrick2;
+            label = <<i>Restricted data\nsegment</i>>;
+        ]
+
+        datastore_Ticketstorage_f8af758679 [
+            shape = none;
+            fixedsize = shape;
+            image = "/home/kali/Downloads/LR1_Mamanishvili/.venv/lib/python3.14/site-packages/pytm/images/datastore_black.png";
+            imagescale = true;
+            color = black;
+            fontcolor = black;
+            xlabel = "Ticket storage";
+            label = "";
+        ]
+
+    }
+
+    subgraph cluster_boundary_Usernetwork_acf3059e70 {
+        graph [
+            fontsize = 10;
+            fontcolor = black;
+            style = dashed;
+            color = firebrick2;
+            label = <<i>User network</i>>;
+        ]
+
+        actor_Supportportaluser_f2eb7a3ff7 [
+            shape = square;
+            color = black;
+            fontcolor = black;
+            label = "Support portal\nuser";
+            margin = 0.02;
+        ]
+
+    }
+
+    actor_Supportportaluser_f2eb7a3ff7 -> server_HelpDeskAPI_d2006ce1bb [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "(1) Submit or read\nticket";
+    ]
+
+    server_HelpDeskAPI_d2006ce1bb -> datastore_Ticketstorage_f8af758679 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "(2) Read or write\nticket records";
+    ]
+
+}
